@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderly - Contact Us</title>
+  <!-- Bootstrap 4 -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #000; /* Black background */
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .contact-header {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                  url('travel-hero.jpg') center/cover no-repeat;
+      height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #00FFFF; /* neon cyan for headings */
+      text-align: center;
+    }
+    .contact-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-shadow: 0 0 8px #00FFFF, 0 0 15px #00FFFF;
+    }
+    .contact-header p {
+      color: #ccc;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    /* Contact Info Cards */
+    .info-card {
+      background: rgba(30,30,30,0.9); /* slightly lighter than black */
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+    .info-card i {
+      font-size: 2.5rem;
+      color: #00FFFF;
+      margin-bottom: 15px;
+    }
+    .info-card h5 {
+      color: #00FFFF;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .info-card p {
+      color: #ccc;
+    }
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,255,255,0.3);
+    }
+
+    /* Form Styling */
+    .contact-form {
+      background: rgba(30,30,30,0.95);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 6px 20px rgba(0,255,255,0.1);
+    }
+    .contact-form h4 {
+      color: #00FFFF;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .form-control {
+      background: #111;
+      border: 1px solid #333;
+      color: #fff;
+    }
+    .form-control::placeholder {
+      color: #aaa;
+    }
+    .form-control:focus {
+      border-color: #00FFFF;
+      box-shadow: 0 0 6px #00FFFF;
+      background: #111;
+      color: #fff;
+    }
+    .btn-gradient {
+      background: #00FFFF;
+      border: none;
+      color: #000;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 30px;
+      transition: 0.4s;
+    }
+    .btn-gradient:hover {
+      background: #39FF14; /* neon green hover */
+      transform: scale(1.05);
+      color: #000;
+    }
+
+    /* Map */
+    .map-container {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,255,255,0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #00FFFF;
+      padding: 20px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <a class="navbar-brand" href="index.htm">Wanderly</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="wanderly.htm">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinations.htm">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="packages.htm">Packages</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.htm">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="testimonials.htm">Testimonials</a></li>
+        <li class="nav-item active"><a class="nav-link" href="contact.htm">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.htm">Booking</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="contact-header">
+    <div>
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you. Let's plan your journey together!</p>
+    </div>
+  </section>
+
+  <!-- Contact Info -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-4 mb-4">
+          <div class="info-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h5>Our Address</h5>
+            <p>123 Wanderly Street, New Delhi, India</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="info-card">
+            <i class="fas fa-phone-alt"></i>
+            <h5>Call Us</h5>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="info-card">
+            <i class="fas fa-envelope"></i>
+            <h5>Email</h5>
+            <p>support@wanderly.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form + Map -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="row">
+        <!-- Form -->
+        <div class="col-md-6 mb-4">
+          <div class="contact-form">
+            <h4 class="mb-4">Send Us a Message</h4>
+            <form>
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" class="form-control" placeholder="Enter your name">
+              </div>
+              <div class="form-group">
+                <label>Your Email</label>
+                <input type="email" class="form-control" placeholder="Enter your email">
+              </div>
+              <div class="form-group">
+                <label>Your Message</label>
+                <textarea class="form-control" rows="5" placeholder="Write your message"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gradient btn-block">Send Message</button>
+            </form>
+          </div>
+        </div>
+        <!-- Map -->
+        <div class="col-md-6">
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.2971577086984!2d77.2195!3d28.6328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd1c10d1e7a3%3A0xdeb65b1f6c0b9cf6!2sConnaught%20Place%2C%20New%20Delhi!5e0!3m2!1sen!2sin!4v1694098900000!5m2!1sen!2sin" 
+              width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Wanderly. All rights reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

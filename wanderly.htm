@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderly - Travel Website</title>
+
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000000; 
+      color: #f5f5f5;
+    }
+
+    .navbar { background: #111111; }
+    .navbar-brand, .nav-link { color: #f5f5f5 !important; font-weight: 500; }
+    .nav-link:hover { color: #00bfff !important; }
+
+    /* Hero Section */
+    .hero {
+      background: url('travel1.jpg') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      color: #f5f5f5;
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+      z-index:1;
+    }
+    .hero div { position: relative; z-index:2; animation: fadeIn 1.5s ease forwards; }
+    .hero h1 { font-size: 4rem; font-weight:bold; }
+    .btn-primary { background:#00bfff; border:none; transition:0.3s; }
+    .btn-primary:hover { background:#009acd; }
+
+    /* Destinations */
+    .destination-card { position: relative; overflow: hidden; border-radius: 15px; transition: transform 0.5s ease, box-shadow 0.5s ease; background: #111111; padding: 5px; }
+    .destination-card img { width:100%; height:250px; object-fit:cover; transition: transform 0.5s ease; border-radius:10px; }
+    .destination-card:hover img { transform: scale(1.1); }
+    .destination-overlay { position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,191,255,0.3); color:#f5f5f5; display:flex; flex-direction:column; justify-content:center; align-items:center; opacity:0; transition:opacity 0.4s ease; text-align:center; padding:20px; }
+    .destination-card:hover .destination-overlay { opacity:1; }
+
+    /* Packages */
+    .card-body { min-height:200px; display:flex; flex-direction:column; justify-content:space-between; color:#f5f5f5; }
+    .card { border:none; border-radius:15px; background:#111111; transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,191,255,0.5); }
+
+    /* Gallery */
+    .gallery-img { height:200px; object-fit:cover; width:100%; border-radius:10px; transition: transform 0.4s ease, box-shadow 0.4s ease; background:#111111; }
+    .gallery-img:hover { transform: scale(1.05); box-shadow:0 8px 20px rgba(0,191,255,0.4); }
+
+    /* Testimonials */
+    #testimonials blockquote { background:#111111; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,191,255,0.3); margin:0 auto; transition: transform 0.3s ease; color:#f5f5f5; }
+    #testimonials blockquote:hover { transform: translateY(-5px); }
+    #testimonials img { border-radius:50%; margin-bottom:15px; width:150px; height:150px; object-fit:cover; border:3px solid #00bfff; transition: transform 0.3s ease; }
+    #testimonials img:hover { transform: scale(1.05); }
+
+    /* Contact */
+    #contact { background:#111111; }
+    #contact form { background:#1a1a1a; padding:30px; border-radius:15px; box-shadow:0 3px 15px rgba(0,191,255,0.4); animation:fadeInUp 1s ease forwards; color:#f5f5f5; }
+    #contact .form-control { background:#222222; color:#f5f5f5; border:none; }
+    #contact .form-control:focus { box-shadow:none; border-color:#00bfff; background:#222222; color:#f5f5f5; }
+    #contact button { background:#00bfff; border:none; transition:0.3s; }
+    #contact button:hover { background:#009acd; }
+
+    /* Footer */
+    footer { background:#111111; color:#f5f5f5; }
+
+    /* Floating Buttons */
+    .floating-buttons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1000;
+    }
+    .floating-buttons a {
+      width: 55px; height: 55px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); transition: transform 0.3s ease;
+    }
+    .floating-buttons a:hover { transform: scale(1.1); }
+    .floating-buttons .whatsapp { background: #25D366; }
+    .floating-buttons .call { background: #007bff; }
+
+    /* Scroll-to-top button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      width: 50px; height: 50px;
+      font-size: 22px;
+      border: none;
+      border-radius: 50%;
+      background: #00bfff;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+    }
+    #scrollTopBtn:hover { transform: scale(1.1); }
+
+    /* Animations */
+    @keyframes fadeIn { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <a class="navbar-brand" href="#">Wanderly</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="destinations.htm">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="packages.htm">Packages</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.htm">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="testimonials.htm">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.htm">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.htm">Booking</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <h1>Explore the World with Wanderly</h1>
+      <p>Your adventure starts here</p>
+      <a href="destinations.htm " class="btn btn-primary btn-lg mt-3">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Destinations Section -->
+  <section id="destinations" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Our Destinations</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="destination-card">
+            <img src="varanasi2.avif" alt="Varanasi" class="destination-img">
+            <div class="destination-overlay">
+              <h5>Varanasi</h5>
+              <p>The City of Hindu Mythology</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="destination-card">
+            <img src="travel3.avif" alt="Bali" class="destination-img">
+            <div class="destination-overlay">
+              <h5>Bali</h5>
+              <p>Tropical Paradise with Stunning Beaches</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="destination-card">
+            <img src="kerela2.avif" alt="Kerala" class="destination-img">
+            <div class="destination-overlay">
+              <h5>Kerala</h5>
+              <p>Beautiful Backwaters and Greenery</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section id="packages" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Travel Packages</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <img src="travel5.jpg" class="card-img-top" alt="Package 1">
+            <div class="card-body">
+              <h5 class="card-title">Romantic Paris</h5>
+              <p class="card-text">5 Nights, 6 Days - Explore the romance of Paris.</p>
+              <a href="booking.htm" class="btn btn-primary">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <img src="travel6.avif" class="card-img-top" alt="Package 2">
+            <div class="card-body">
+              <h5 class="card-title">Bali Getaway</h5>
+              <p class="card-text">7 Nights, 8 Days - Relax in tropical paradise.</p>
+              <a href="booking.htm" class="btn btn-primary">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <img src="travel7.avif" class="card-img-top" alt="Package 3">
+            <div class="card-body">
+              <h5 class="card-title">New York Explorer</h5>
+              <p class="card-text">4 Nights, 5 Days - Discover the Big Apple.</p>
+              <a href="booking.htm" class="btn btn-primary">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Gallery</h2>
+      <div class="row">
+        <div class="col-md-3 mb-3">
+          <img src="ladakh2.avif" class="img-fluid rounded shadow gallery-img" alt="Ladakh">
+        </div>
+        <div class="col-md-3 mb-3">
+          <img src="rishikesh.avif" class="img-fluid rounded shadow gallery-img" alt="Rishikesh">
+        </div>
+        <div class="col-md-3 mb-3">
+          <img src="varanasi.avif" class="img-fluid rounded shadow gallery-img" alt="Varanasi">
+        </div>
+        <div class="col-md-3 mb-3">
+          <img src="shimla.avif" class="img-fluid rounded shadow gallery-img" alt="Shimla">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">What Our Clients Say</h2>
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <img src="tourist1.jpg" alt="Rohan Thakur">
+          <blockquote class="blockquote">
+            <p>"Wanderly made my Varanasi trip truly unforgettable!"</p>
+            <footer class="blockquote-footer">Rohan Thakur</footer>
+          </blockquote>
+        </div>
+        <div class="col-md-4 text-center">
+          <img src="tourist2.jpg" alt="Neha Singh">
+          <blockquote class="blockquote">
+            <p>"Best Gokarna experience ever! Highly recommend Wanderly."</p>
+            <footer class="blockquote-footer">Neha Singh</footer>
+          </blockquote>
+        </div>
+        <div class="col-md-4 text-center">
+          <img src="tourist3.jpg" alt="Naman">
+          <blockquote class="blockquote">
+            <p>"Loved every bit of Jaipur with Wanderly's amazing support."</p>
+            <footer class="blockquote-footer">Naman</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Contact Us</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="name">Your Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your name">
+              </div>
+              <div class="form-group col-md-6">
+                <label for="email">Your Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea class="form-control" id="message" rows="5" placeholder="Write your message"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg mt-3">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p>© 2025 Wanderly. All rights reserved.</p>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <div class="floating-buttons">
+    <a href="https://wa.me/919999999999" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:+919999999999" class="call"><i class="fas fa-phone"></i></a>
+  </div>
+
+  <!-- Scroll-to-top Button -->
+  <button id="scrollTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scroll-to-top Script -->
+  <script>
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    window.onscroll = function() {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        scrollTopBtn.style.display = "block";
+      } else {
+        scrollTopBtn.style.display = "none";
+      }
+    };
+
+    scrollTopBtn.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

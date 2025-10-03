@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking - Wanderly</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar {
+      background: #111 !important;
+    }
+
+    .navbar-brand {
+      color: #00FFFF !important; 
+      font-weight: bold;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      margin-right: 15px;
+    }
+
+    .nav-link:hover {
+      color: #00FFFF !important;
+    }
+
+    h2.text-center {
+      color: #00FFFF;
+      text-shadow: 0 0 8px #00FFFF, 0 0 15px #00FFFF;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(30,30,30,0.95);
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,255,255,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 30px rgba(0,255,255,0.5);
+      border: 2px solid #00FFFF;
+    }
+
+    .card-title {
+      color: #00FFFF;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #00FFFF, #00AFFF);
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #00AFFF, #00FFFF);
+    }
+
+    .card-img-top {
+      height: 220px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .modal-content {
+      background: #111;
+      color: #fff;
+      border-radius: 15px;
+    }
+
+    .modal-header, .modal-body {
+      border: none;
+    }
+
+    .modal-title {
+      color: #00FFFF;
+    }
+
+    .btn-success {
+      background: linear-gradient(45deg, #00FFFF, #00AFFF);
+      border: none;
+      width: 100%;
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(45deg, #00AFFF, #00FFFF);
+    }
+
+    input.form-control {
+      background: #222;
+      border: 1px solid #00FFFF;
+      color: #fff;
+    }
+
+    input.form-control:focus {
+      background: #222;
+      color: #fff;
+      border: 1px solid #00FFFF;
+      box-shadow: 0 0 8px #00FFFF;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <a class="navbar-brand" href="wanderly.htm">Wanderly</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+     <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" href="wanderly.htm">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="destinations.htm">Destinations</a></li>
+      <li class="nav-item"><a class="nav-link" href="packages.htm">Packages</a></li>
+      <li class="nav-item"><a class="nav-link" href="gallery.htm">Gallery</a></li>
+      <li class="nav-item"><a class="nav-link" href="testimonials.htm">Testimonials</a></li>
+      <li class="nav-item"><a class="nav-link" href="contact.htm">Contact</a></li>
+    </ul>
+    </div>
+  </nav>
+
+  <!-- Booking Section -->
+  <div class="container my-5">
+    <h2 class="text-center">Choose Your Destination</h2>
+    <div class="row">
+
+      <!-- 1 Jaipur -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="jaipur.jpg" class="card-img-top" alt="Jaipur">
+          <div class="card-body text-center">
+            <h5 class="card-title">Jaipur, Rajasthan</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Jaipur">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Agra -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="tajmahal.avif" class="card-img-top" alt="Agra">
+          <div class="card-body text-center">
+            <h5 class="card-title">Agra, Uttar Pradesh</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Agra">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Varanasi -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="varanasi.avif" class="card-img-top" alt="Varanasi">
+          <div class="card-body text-center">
+            <h5 class="card-title">Varanasi, Uttar Pradesh</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Varanasi">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Kerala -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="kerela.avif" class="card-img-top" alt="Kerala">
+          <div class="card-body text-center">
+            <h5 class="card-title">Kerala Backwaters</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Kerala">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Ladakh -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="leh ladakh.avif" class="card-img-top" alt="Ladakh">
+          <div class="card-body text-center">
+            <h5 class="card-title">Ladakh, Jammu & Kashmir</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Ladakh">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Goa -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="goa.avif" class="card-img-top" alt="Goa">
+          <div class="card-body text-center">
+            <h5 class="card-title">Goa</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Goa">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Rishikesh -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="rishikesh.avif" class="card-img-top" alt="Rishikesh">
+          <div class="card-body text-center">
+            <h5 class="card-title">Rishikesh, Uttarakhand</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Rishikesh">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Mysore -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="mysore.avif" class="card-img-top" alt="Mysore">
+          <div class="card-body text-center">
+            <h5 class="card-title">Mysore, Karnataka</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Mysore">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 Darjeeling -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="darejeeling.avif" class="card-img-top" alt="Darjeeling">
+          <div class="card-body text-center">
+            <h5 class="card-title">Darjeeling, West Bengal</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Darjeeling">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Amritsar -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="amritsar.avif" class="card-img-top" alt="Amritsar">
+          <div class="card-body text-center">
+            <h5 class="card-title">Amritsar, Punjab</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Amritsar">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 Gokarna -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="gokarna.avif" class="card-img-top" alt="Gokarna">
+          <div class="card-body text-center">
+            <h5 class="card-title">Gokarna, Karnataka</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Gokarna">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 Shimla -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="shimla.avif" class="card-img-top" alt="Shimla">
+          <div class="card-body text-center">
+            <h5 class="card-title">Shimla, Himachal Pradesh</h5>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#bookingModal" data-place="Shimla">Book Here</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Book Your Trip</h5>
+          <button class="close text-white" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="form-group">
+              <label for="destination">Destination</label>
+              <input type="text" id="destination" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" class="form-control" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+              <label for="date">Travel Date</label>
+              <input type="date" id="date" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-success btn-block">Confirm Booking</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $('#bookingModal').on('show.bs.modal', function (event) {
+      var button = $(event.relatedTarget);
+      var place = button.data('place');
+      var modal = $(this);
+      modal.find('#destination').val(place);
+    });
+  </script>
+</body>
+</html>

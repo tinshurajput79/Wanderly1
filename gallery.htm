@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India Tourism Gallery - Wanderly</title>
+  <!-- Bootstrap 4 CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar {
+      background: #111 !important;
+    }
+
+    .navbar-brand {
+      color: #00FFFF !important;
+      font-weight: bold;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      margin-right: 15px;
+    }
+
+    .nav-link:hover {
+      color: #00FFFF !important;
+    }
+
+    .gallery-title {
+      text-align: center;
+      margin: 40px 0;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #00FFFF;
+      text-shadow: 0 0 8px #00FFFF, 0 0 15px #00FFFF;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 3px 8px rgba(0,255,255,0.2);
+    }
+
+    .gallery-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,255,255,0.5);
+    }
+
+    .caption {
+      text-align: center;
+      margin-top: 8px;
+      font-weight: 500;
+      color: #00FFFF;
+      text-shadow: 0 0 5px #00FFFF;
+    }
+
+    .row {
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <a class="navbar-brand" href="wanderly.htm">Wanderly</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="wanderly.htm">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinations.htm">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.htm">Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="packages.htm">Packages</a></li>
+        <li class="nav-item"><a class="nav-link" href="testimonials.htm">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.htm">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Gallery Section -->
+  <div class="container">
+    <h2 class="gallery-title">Explore India - Tourist Places</h2>
+    <div class="row">
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="tajmahal.avif" class="gallery-img" alt="Taj Mahal">
+        <p class="caption">Taj Mahal, Agra</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="amber fort.avif" class="gallery-img" alt="Amber Fort">
+        <p class="caption">Amber Fort, Jaipur</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="kerela water.avif" class="gallery-img" alt="Kerala Backwaters">
+        <p class="caption">Kerala Backwaters</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="goa.avif" class="gallery-img" alt="Goa Beach">
+        <p class="caption">Goa Beaches</p>
+      </div>
+
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="himalaya.avif" class="gallery-img" alt="Himalayas">
+        <p class="caption">Himalayas</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="varanasi2.avif" class="gallery-img" alt="Varanasi">
+        <p class="caption">Varanasi Ghats</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="gateway of india.avif" class="gallery-img" alt="Gateway of India">
+        <p class="caption">Gateway of India, Mumbai</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="jaipur.jpg" class="gallery-img" alt="City Palace">
+        <p class="caption">City Palace, Jaipur</p>
+      </div>
+
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="darejeeling.avif" class="gallery-img" alt="Darjeeling">
+        <p class="caption">Darjeeling</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="ajanta.avif" class="gallery-img" alt="Ajanta Ellora Caves">
+        <p class="caption">Ajanta & Ellora Caves</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="mysore.avif" class="gallery-img" alt="Mysore Palace">
+        <p class="caption">Mysore Palace</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="coorg.avif" class="gallery-img" alt="Coorg">
+        <p class="caption">Coorg, Karnataka</p>
+      </div>
+
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="jaismaler.avif" class="gallery-img" alt="Jaisalmer Fort">
+        <p class="caption">Jaisalmer Fort</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="konark sun.avif" class="gallery-img" alt="Konark Sun Temple">
+        <p class="caption">Konark Sun Temple</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="leh ladakh.avif" class="gallery-img" alt="Ladakh">
+        <p class="caption">Ladakh</p>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <img src="manali.avif" class="gallery-img" alt="Manali">
+        <p class="caption">Manali, Himachal Pradesh</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

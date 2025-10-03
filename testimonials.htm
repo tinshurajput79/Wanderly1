@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials - Wanderly</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      background: #111;
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #00FFFF !important; /* neon cyan */
+    }
+
+    .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      margin-right: 15px;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #00FFFF !important;
+    }
+
+    .testimonial-section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .testimonial-section h2 {
+      font-size: 2.8rem;
+      font-weight: bold;
+      margin-bottom: 40px;
+      color: #00FFFF; /* neon cyan heading */
+      text-transform: uppercase;
+      text-shadow: 0 0 8px #00FFFF, 0 0 15px #00FFFF;
+    }
+
+    .testimonial-card {
+      background: rgba(30,30,30,0.95);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 20px auto;
+      max-width: 600px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      backdrop-filter: blur(10px);
+      color: #fff;
+      box-shadow: 0px 4px 15px rgba(0,255,255,0.2);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0px 8px 25px rgba(0,255,255,0.5);
+      border: 2px solid #00FFFF;
+    }
+
+    .testimonial-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 3px solid #00FFFF;
+      object-fit: cover;
+    }
+
+    .testimonial-card h5 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #00FFFF; /* neon cyan */
+    }
+
+    .testimonial-card p {
+      font-size: 1rem;
+      font-style: italic;
+      color: #ccc;
+    }
+
+    .stars {
+      color: #00FFFF;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+
+    footer {
+      background: #111;
+      color: #00FFFF;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="wanderly.htm">Wanderly</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="wanderly.htm">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.htm">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="packages.htm">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.htm">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.htm">Bookings</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.htm">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Testimonials Section -->
+  <section class="testimonial-section">
+    <h2>What Famous YouTubers Say</h2>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2200">
+      <div class="carousel-inner">
+
+        <!-- CarryMinati -->
+        <div class="carousel-item active">
+          <div class="testimonial-card">
+            <img src="carry.jpg" alt="CarryMinati">
+            <h5>CarryMinati (Ajey Nagar)</h5>
+            <div class="stars">★★★★★</div>
+            <p>“Maza aa gaya yaar! Wanderly ka travel plan ekdum mast tha, no tension only fun.”</p>
+          </div>
+        </div>
+
+        <!-- Ashish Chanchlani -->
+        <div class="carousel-item">
+          <div class="testimonial-card">
+            <img src="ashisg.jpg" alt="Ashish Chanchlani">
+            <h5>Ashish Chanchlani</h5>
+            <div class="stars">★★★★★</div>
+            <p>“Sabse funny aur enjoyable trip tha! Wanderly ne har cheez arrange karke mast bana diya.”</p>
+          </div>
+        </div>
+
+        <!-- Flying Beast -->
+        <div class="carousel-item">
+          <div class="testimonial-card">
+            <img src="flying.jpg" alt="Flying Beast">
+            <h5>Flying Beast (Gaurav Taneja)</h5>
+            <div class="stars">★★★★★</div>
+            <p>“Travel + fitness balance perfectly managed! Family trip kaafi memorable ban gaya.”</p>
+          </div>
+        </div>
+
+        <!-- MostlySane -->
+        <div class="carousel-item">
+          <div class="testimonial-card">
+            <img src="prajajakata.jpg" alt="Prajakta Koli">
+            <h5>Prajakta Koli (MostlySane)</h5>
+            <div class="stars">★★★★☆</div>
+            <p>“Bahut hi smooth aur hassle-free trip tha! Maine har moment enjoy kiya.”</p>
+          </div>
+        </div>
+
+        <!-- Bhuvan Bam -->
+        <div class="carousel-item">
+          <div class="testimonial-card">
+            <img src="bhuvan.jpg" alt="Bhuvan Bam">
+            <h5>Bhuvan Bam</h5>
+            <div class="stars">★★★★★</div>
+            <p>“Bhai, kya kamaal ka arrangement tha! Wanderly ne dil jeet liya.”</p>
+          </div>
+        </div>
+
+        <!-- Sejal Kumar -->
+        <div class="carousel-item">
+          <div class="testimonial-card">
+            <img src="sejal.jpg" alt="Sejal Kumar">
+            <h5>Sejal Kumar</h5>
+            <div class="stars">★★★★☆</div>
+            <p>“Fashion + travel vibes dono ko Wanderly ne next level pe le gaya.”</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Wanderly. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
